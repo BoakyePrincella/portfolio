@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+*.tsbuildinfo
+.env
+.vercel
+.DS_Store
+
+# Media for social posts, not part of the site
+linkedin

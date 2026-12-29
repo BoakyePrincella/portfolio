@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #15171c;
+  --muted: #555b66;
+  --line: #d6d9e0;
+  --accent: #2b3fd6;
+  --on-accent: #ffffff;
+  --wash: #e6e9fb;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #101216;
+  --surface: #181b21;
+  --ink: #eceef2;
+  --muted: #a2a8b4;
+  --line: #2d323c;
+  --accent: #9aa7ff;
+  --on-accent: #10132a;
+  --wash: #20264a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-wash: var(--wash);
+}
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+  --radius-panel: 0.5rem;
+
+  /* Type scale. Headings use the narrower width axis, body text the normal width. */
+  --text-display: clamp(3rem, 1.6rem + 5.2vw, 5.5rem);
+  --text-display--line-height: 0.95;
+  --text-title: clamp(2rem, 1.5rem + 1.9vw, 3rem);
+  --text-title--line-height: 1.05;
+  --text-heading: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-heading--line-height: 1.12;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 84%;
+    font-weight: 620;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* The hatch marks anything withheld: redacted fields, restricted paths. */
+@utility hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--line) 0 2px, transparent 2px 6px);
+}
+
+/* Panels on a "surface" section trade the two neutrals so nested boxes stay visible. */
+@utility swap-surfaces {
+  --bg: #ffffff;
+  --surface: #f4f5f7;
+  .dark & {
+    --bg: #181b21;
+    --surface: #101216;
+  }
+}
+
+@utility link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.terminal-entry {
+  animation: rise-in 220ms ease-out;
+}
+
+.hero-portrait {
+  animation: rise-in 500ms ease-out;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
