@@ -1,3 +1,6 @@
+import * as m from 'motion/react-m'
+import { appear, drawLeft, drawRight } from './motion'
+
 const lanes = ['React interface', 'Laravel API', 'MySQL']
 
 const messages = [
@@ -30,15 +33,22 @@ export function RequestPath() {
             style={{ left: `${(sixth / 6) * 100}%` }}
           />
         ))}
-        {messages.map((message) => (
-          <Message key={message.label} {...message} />
+        {messages.map((message, index) => (
+          <Message key={message.label} {...message} delay={0.3 + index * 0.5} />
         ))}
       </div>
     </div>
   )
 }
 
-function Message({ label, from, to }: { label: string; from: number; to: number }) {
+interface MessageProps {
+  label: string
+  from: number
+  to: number
+  delay: number
+}
+
+function Message({ label, from, to, delay }: MessageProps) {
   const start = Math.min(from, to)
   const back = to < from
   return (
@@ -46,17 +56,23 @@ function Message({ label, from, to }: { label: string; from: number; to: number 
       className="relative"
       style={{ marginLeft: `${((start * 2 + 1) / 6) * 100}%`, width: '33.333%' }}
     >
-      <p className="flex min-h-9 items-end justify-center px-2 pb-1.5 text-center text-sm leading-tight">
+      <m.p
+        variants={appear}
+        custom={delay}
+        className="flex min-h-9 items-end justify-center px-2 pb-1.5 text-center text-sm leading-tight"
+      >
         <span className="bg-surface px-1">{label}</span>
-      </p>
-      <div
+      </m.p>
+      <m.div
+        variants={back ? drawLeft : drawRight}
+        custom={delay + 0.1}
         aria-hidden
         className={`border-accent relative border-t-2 ${back ? 'border-dashed' : ''}`}
       >
         <span
           className={`border-accent absolute -top-[5px] size-2 rotate-45 ${back ? 'left-0.5 border-b-2 border-l-2' : 'right-0.5 border-t-2 border-r-2'}`}
         />
-      </div>
+      </m.div>
     </div>
   )
 }

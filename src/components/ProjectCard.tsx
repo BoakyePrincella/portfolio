@@ -1,41 +1,38 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import type { Project } from '../data/projects'
-import { ProjectVisual } from '../visuals/ProjectVisual'
+import { ProjectMedia } from '../visuals/ProjectMedia'
 import { ExternalLink } from './ExternalLink'
 import { Reveal } from './Reveal'
 import { TechStack } from './TechStack'
 
-/** lead: full width. split: text beside visual. stacked: visual on top, for pairs. */
-type CardLayout = 'lead' | 'split' | 'stacked'
+export const projectAnchor = (slug: string) => `project-${slug}`
 
-const layouts: Record<CardLayout, string> = {
-  lead: 'grid gap-8',
-  split: 'grid items-center gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-14',
-  stacked: 'flex h-full flex-col gap-7',
-}
+/** Cards name the product once. The case study lists each Supabase service. */
+const mainStack = (stack: string[]) =>
+  stack.filter((name) => !name.startsWith('Supabase ')).slice(0, 7)
 
-export function ProjectCard({ project, layout }: { project: Project; layout: CardLayout }) {
-  const visual = project.visual && (
-    <ProjectVisual id={project.visual} className={layout === 'stacked' ? 'lg:[&>div]:h-72' : ''} />
-  )
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Reveal className={layouts[layout]}>
-      {layout === 'stacked' && visual}
-      <article className={layout === 'lead' ? 'grid gap-x-14 gap-y-5 lg:grid-cols-2' : ''}>
+    <article id={projectAnchor(project.slug)} tabIndex={-1} className="scroll-mt-24">
+      <Reveal>
+        <ProjectMedia project={project} />
+      </Reveal>
+      <Reveal className="mt-8 grid gap-x-12 gap-y-5 xl:grid-cols-[1fr_1.2fr]">
         <div>
-          <h3 className={layout === 'stacked' ? 'text-heading' : 'text-title'}>{project.name}</h3>
+          <h3 className="text-heading">{project.name}</h3>
           <p className="text-muted mt-2">
             {project.context}. {project.ownership}.
           </p>
           {project.status && <p className="mt-1 font-medium">{project.status}</p>}
         </div>
-        <div className={layout === 'lead' ? '' : 'mt-4'}>
+        <div>
           <p className="text-lg">{project.summary}</p>
-          <TechStack names={project.stack.slice(0, 7)} className="mt-5" />
-          <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+          <TechStack names={mainStack(project.stack)} className="mt-5" />
+          <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link
               to={`/projects/${project.slug}`}
+              viewTransition
               className="link group inline-flex items-center gap-2 py-1 font-semibold"
             >
               Read the {project.name} case study
@@ -52,8 +49,7 @@ export function ProjectCard({ project, layout }: { project: Project; layout: Car
             ))}
           </p>
         </div>
-      </article>
-      {layout !== 'stacked' && visual}
-    </Reveal>
+      </Reveal>
+    </article>
   )
 }

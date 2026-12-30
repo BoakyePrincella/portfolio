@@ -1,4 +1,6 @@
+import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
+import { TechIcon } from '../components/TechStack'
 import { skillTiers, type SkillTier } from '../data/skills'
 
 /** Tiers step down in weight, so the layout itself separates experience from learning. */
@@ -27,7 +29,7 @@ export function Skills() {
 function Tier({ tier }: { tier: SkillTier }) {
   const style = tierStyle[tier.id]
   return (
-    <div className="border-line grid gap-x-12 gap-y-6 border-t pt-6 lg:grid-cols-[17rem_1fr]">
+    <Reveal className="border-line grid gap-x-12 gap-y-6 border-t pt-6 lg:grid-cols-[17rem_1fr]">
       <div className="max-w-md">
         <h3 className="text-xl leading-tight">{tier.name}</h3>
         <p className="text-muted mt-2 text-[0.9375rem] leading-snug">{tier.description}</p>
@@ -40,12 +42,15 @@ function Tier({ tier }: { tier: SkillTier }) {
               className={`${style.skills} ${tier.groups.length > 1 ? 'grid gap-1.5 leading-snug' : 'flex flex-wrap gap-x-7 gap-y-2'}`}
             >
               {group.skills.map((skill) => (
-                <li key={skill}>{skill}</li>
+                <li key={skill} className="flex items-center gap-2.5">
+                  <TechIcon name={skill} />
+                  {skill}
+                </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-    </div>
+    </Reveal>
   )
 }

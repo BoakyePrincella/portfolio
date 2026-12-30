@@ -185,7 +185,7 @@ export const commands: Record<string, Command> = {
           }
         : {
             blocks: [
-              text('My CV is not available to download here yet. I can send it to you by email:'),
+              text('I share my CV on request. Email me and I will send it to you:'),
               { kind: 'link', label: 'Request my CV', href: cv.requestHref },
             ],
           },

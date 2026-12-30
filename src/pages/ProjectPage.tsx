@@ -2,10 +2,12 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { ExternalLink } from '../components/ExternalLink'
+import { Reveal } from '../components/Reveal'
 import { SectionLink } from '../components/SectionLink'
 import { TechStack } from '../components/TechStack'
 import { findProject, projects, type Project } from '../data/projects'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { FramedScreenshot, ProjectMedia } from '../visuals/ProjectMedia'
 import { ProjectVisual } from '../visuals/ProjectVisual'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -29,14 +31,16 @@ function CaseStudy({ project }: { project: Project }) {
       </SectionLink>
 
       <header className="mt-6 max-w-4xl">
-        <h1 className="text-title md:text-[3.5rem]">{project.name}</h1>
+        <h1 className="text-title">{project.name}</h1>
         <p className="text-muted text-lead mt-5 max-w-2xl">{project.summary}</p>
       </header>
 
       <Facts project={project} />
 
-      {project.visual && <ProjectVisual id={project.visual} className="mt-10" />}
-      <Screenshots project={project} />
+      <div className="mt-12 grid gap-10">
+        <ProjectMedia project={project} />
+        <MoreMedia project={project} />
+      </div>
 
       <div className="mt-16 grid gap-14 md:mt-20">
         <Block title="The problem">
@@ -70,6 +74,7 @@ function CaseStudy({ project }: { project: Project }) {
         <p className="text-muted">Next project</p>
         <Link
           to={`/projects/${next.slug}`}
+          viewTransition
           className="text-heading hover:text-accent group mt-1 inline-flex items-center gap-3 font-semibold transition-colors [font-stretch:84%]"
         >
           {next.name}
@@ -117,27 +122,26 @@ function Facts({ project }: { project: Project }) {
   )
 }
 
-function Screenshots({ project }: { project: Project }) {
-  if (project.screenshots.length === 0) return null
+/** Anything not already used as the leading image. */
+function MoreMedia({ project }: { project: Project }) {
+  const [lead, ...rest] = project.screenshots
   return (
-    <div className="mt-10 grid gap-6">
-      {project.screenshots.map((shot) => (
-        <img
-          key={shot.src}
-          {...shot}
-          loading="lazy"
-          className="border-line rounded-panel h-auto w-full border"
-        />
+    <>
+      {rest.map((shot) => (
+        <FramedScreenshot key={shot.src} shot={shot} />
       ))}
-    </div>
+      {lead && project.visual && <ProjectVisual id={project.visual} />}
+    </>
   )
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-x-10 gap-y-4 md:grid-cols-[1fr_2fr]">
-      <h2 className="text-heading">{title}</h2>
-      <div className="max-w-[42rem]">{children}</div>
+    <section>
+      <Reveal className="grid gap-x-10 gap-y-4 md:grid-cols-[1fr_2fr]">
+        <h2 className="text-heading">{title}</h2>
+        <div className="max-w-[42rem]">{children}</div>
+      </Reveal>
     </section>
   )
 }

@@ -2,7 +2,7 @@
 
 A static React site: home page, a case study page for each project, and an interactive terminal.
 
-Built with React, TypeScript, Vite, Tailwind CSS, Motion, React Router and Lucide icons. There is no backend.
+Built with React, TypeScript, Vite, Tailwind CSS, Motion, React Router and Lucide icons. There is no backend. Contact form messages are delivered by Web3Forms.
 
 ## Run it locally
 
@@ -29,12 +29,22 @@ letter (`c:\`). Run `cd C:\path\to\Portfolio` with a capital letter and try agai
 
 The site checks for these when it starts or builds. `npm run dev` picks up new files by itself.
 
-| File     | Put it here                      | Until then                                 |
-| -------- | -------------------------------- | ------------------------------------------ |
-| CV       | `public/Princella_Boakye_CV.pdf` | Buttons say "Request CV" and open an email |
-| Portrait | `public/portrait.jpg`            | The top of the page shows text only        |
+| File     | Put it here                      | Until then                                         |
+| -------- | -------------------------------- | -------------------------------------------------- |
+| CV       | `public/Princella_Boakye_CV.pdf` | Buttons say "Request CV" and open the contact form |
+| Portrait | `public/portrait.jpg`            | The top of the page shows text only                |
 
 The portrait is cropped to 4:5. About 1100 × 1375 pixels and under 300 KB works well.
+
+Leave the CV out to share it on request: the "Request CV" buttons then open the contact form.
+
+### Contact form
+
+1. Enter your email address at https://web3forms.com. They email you an access key.
+2. In Vercel, add it under **Settings > Environment Variables** as `VITE_CONTACT_FORM_KEY`, then redeploy.
+3. To test locally, put `VITE_CONTACT_FORM_KEY=your-key` in a file named `.env.local` and restart.
+
+Without a key, the form opens the visitor's own email app with their message filled in.
 
 ### Project screenshots
 

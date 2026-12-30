@@ -1,3 +1,11 @@
+import * as m from 'motion/react-m'
+import { appear, drawPath } from './motion'
+
+const scan = {
+  hidden: { top: '0%', opacity: 0 },
+  shown: { top: ['0%', '100%', '0%'], opacity: [1, 1, 0], transition: { duration: 1.6 } },
+}
+
 const fields = ['Visitor', 'Vehicle', 'Driver', 'Waybill']
 
 /** Deliberately not a real QR code: a fixed pattern that only suggests one. */
@@ -40,16 +48,22 @@ export function GatePass() {
             ),
           )}
         </svg>
+        <m.span variants={scan} aria-hidden className="bg-accent absolute inset-x-0 h-0.5" />
       </div>
       <ul className="relative grid gap-3">
-        <span aria-hidden className="bg-accent absolute inset-y-4 left-0 w-0.5" />
-        {fields.map((field) => (
-          <li key={field} className="relative pl-5">
+        <m.span
+          variants={drawPath}
+          custom={0.7}
+          aria-hidden
+          className="bg-accent absolute inset-y-4 left-0 w-0.5"
+        />
+        {fields.map((field, index) => (
+          <m.li variants={appear} custom={0.8 + index * 0.18} key={field} className="relative pl-5">
             <span aria-hidden className="bg-accent absolute top-1/2 left-0 h-0.5 w-3.5" />
             <span className="border-line bg-bg block rounded-md border px-3 py-1.5 text-sm font-semibold">
               {field}
             </span>
-          </li>
+          </m.li>
         ))}
       </ul>
     </div>

@@ -30,7 +30,7 @@ export const skillTiers: SkillTier[] = [
       },
       {
         name: 'Databases',
-        skills: ['MySQL', 'PostgreSQL', 'SQL', 'Relational database design', 'Supabase'],
+        skills: ['MySQL', 'PostgreSQL', 'Supabase', 'SQL', 'Relational database design'],
       },
       {
         name: 'Frontend',

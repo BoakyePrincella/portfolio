@@ -1,3 +1,6 @@
+import * as m from 'motion/react-m'
+import { drawRight } from './motion'
+
 const stages = ['Production', 'Quality control', 'Batch record']
 
 /** One batch record filling in as the batch moves through the factory. */
@@ -10,8 +13,16 @@ export function BatchRecord() {
             {stages.map((line, lineIndex) => (
               <span
                 key={line}
-                className={`h-6 rounded-sm sm:h-7 ${lineIndex <= index ? 'bg-accent' : 'hatch border-line border'}`}
-              />
+                className="hatch border-line relative h-6 overflow-hidden rounded-sm border sm:h-8"
+              >
+                {lineIndex <= index && (
+                  <m.span
+                    variants={drawRight}
+                    custom={index * 0.55 + lineIndex * 0.16}
+                    className="bg-accent absolute -inset-px"
+                  />
+                )}
+              </span>
             ))}
           </div>
           <p className="mt-3 text-sm leading-tight font-semibold">{stage}</p>

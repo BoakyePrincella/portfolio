@@ -1,6 +1,14 @@
 export type VisualId =
   'case-flow' | 'request-path' | 'gate-pass' | 'batch-record' | 'transit' | 'nearby'
 
+export interface Screenshot {
+  src: string
+  alt: string
+  caption?: string
+  width: number
+  height: number
+}
+
 export interface Project {
   slug: string
   /** Other names the terminal accepts for this project. */
@@ -21,7 +29,7 @@ export interface Project {
   visual?: VisualId
   links: { label: string; href: string }[]
   /** Add files to public/projects/ and list them here. See README. */
-  screenshots: { src: string; alt: string; width: number; height: number }[]
+  screenshots: Screenshot[]
   /** Shown when source or screens cannot be shared. */
   sharingNote?: string
 }
@@ -131,7 +139,15 @@ export const projects: Project[] = [
     stack: ['Laravel', 'PHP', 'React', 'TanStack', 'MySQL', 'Docker', 'Git'],
     visual: 'request-path',
     links: [{ label: 'Visit astrapos.app', href: 'https://astrapos.app' }],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/projects/astrapos.webp',
+        alt: 'The AstraPOS website, with its sales dashboard shown on a laptop and a phone',
+        caption: 'The live AstraPOS website, December 2026.',
+        width: 1700,
+        height: 902,
+      },
+    ],
   },
   {
     slug: 'spms',

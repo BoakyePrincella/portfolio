@@ -1,3 +1,4 @@
+import * as m from 'motion/react-m'
 import type { ReactNode } from 'react'
 import type { VisualId } from '../data/projects'
 import { BatchRecord } from './BatchRecord'
@@ -34,11 +35,19 @@ const visuals: Record<VisualId, { caption: string; content: ReactNode }> = {
   },
   'gate-pass': {
     caption: 'Illustration: records kept at the security post.',
-    content: <GatePass />,
+    content: (
+      <div className="mx-auto w-full max-w-xl">
+        <GatePass />
+      </div>
+    ),
   },
   'batch-record': {
     caption: 'Illustration: a batch record filling in as work moves along.',
-    content: <BatchRecord />,
+    content: (
+      <div className="mx-auto w-full max-w-2xl">
+        <BatchRecord />
+      </div>
+    ),
   },
   nearby: {
     caption: 'From the public MediFind repository, lightly shortened.',
@@ -63,9 +72,14 @@ export function ProjectVisual({ id, className = '' }: { id: VisualId; className?
   const { caption, content } = visuals[id]
   return (
     <figure className={`flex min-w-0 flex-col ${className}`}>
-      <div className="border-line bg-surface rounded-panel flex grow flex-col justify-center border p-5 sm:p-8">
+      <m.div
+        className="visual-panel rounded-panel flex grow flex-col justify-center p-5 sm:p-10 md:min-h-84"
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.35 }}
+      >
         {content}
-      </div>
+      </m.div>
       <figcaption className="text-muted mt-2.5 text-sm">{caption}</figcaption>
     </figure>
   )

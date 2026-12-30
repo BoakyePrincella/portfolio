@@ -1,21 +1,16 @@
+import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
-
-const path = [
-  { when: 'Now', what: 'Software Engineer at AgroCrown West Africa' },
-  { when: '2025 – 2026', what: 'National Service as a software developer at AgroCrown' },
-  { when: '2025', what: 'First Class degree in Computer Engineering, KNUST' },
-  { when: '2023', what: 'IT and software internship at the Electricity Company of Ghana' },
-]
+import { degree, development } from '../data/education'
 
 export function About() {
   return (
     <Section
+      className="bg-surface"
       id="about"
       title="From computer engineering to software people use at work"
-      className="bg-surface"
     >
-      <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-        <div className="grid max-w-2xl content-start gap-5 text-lg">
+      <div className="grid gap-x-20 gap-y-16 lg:grid-cols-[1.25fr_1fr]">
+        <Reveal className="grid max-w-2xl content-start gap-6 text-lg">
           <p>
             I studied Computer Engineering at KNUST. Alongside the degree I interned in IT and
             software at the Electricity Company of Ghana, joined the ALX Software Engineering
@@ -31,16 +26,30 @@ export function About() {
             keeps records correct. I’m now extending that into Linux, containers, automation and
             cloud infrastructure.
           </p>
-        </div>
-        <dl className="border-line divide-line h-fit divide-y border-y">
-          {path.map((item) => (
-            <div key={item.when} className="py-4">
-              <dt className="text-muted text-sm">{item.when}</dt>
-              <dd className="leading-snug font-medium">{item.what}</dd>
-            </div>
-          ))}
-        </dl>
+        </Reveal>
+        <Education />
       </div>
     </Section>
+  )
+}
+
+function Education() {
+  return (
+    <Reveal delay={0.12}>
+      <h3 className="text-heading">{degree.award}</h3>
+      <p className="mt-2">{degree.school}</p>
+      <p className="text-muted">
+        {degree.result}, CWA {degree.cwa}. {degree.date}.
+      </p>
+      <h4 className="mt-9 text-lg font-semibold [font-stretch:86%]">Professional development</h4>
+      <dl className="border-line divide-line mt-3 divide-y border-y">
+        {development.map((item) => (
+          <div key={item.name} className="flex items-baseline justify-between gap-6 py-3.5">
+            <dt className="leading-snug font-medium">{item.name}</dt>
+            <dd className="text-muted shrink-0 text-sm">{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </Reveal>
   )
 }

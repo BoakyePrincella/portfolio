@@ -1,13 +1,14 @@
 import { Download } from 'lucide-react'
 import { cv } from '../data/profile'
+import { SectionLink } from './SectionLink'
 
 /** Downloads the CV, or offers to request it when the file has not been added. */
-export function CvLink({ className }: { className: string }) {
+export function CvLink({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
   if (!cv.available) {
     return (
-      <a href={cv.requestHref} className={className}>
+      <SectionLink section="contact" topic="cv" className={className} onNavigate={onNavigate}>
         Request CV
-      </a>
+      </SectionLink>
     )
   }
   return (

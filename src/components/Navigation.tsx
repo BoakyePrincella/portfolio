@@ -5,14 +5,15 @@ import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { buttonClass } from './Button'
 import { CvLink } from './CvLink'
+import { ScrollProgress } from './ScrollProgress'
 import { SectionLink } from './SectionLink'
 import { ThemeToggle } from './ThemeToggle'
 
 const links = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
   { id: 'terminal', label: 'Terminal' },
   { id: 'contact', label: 'Contact' },
 ] as const
@@ -39,7 +40,7 @@ export function Navigation() {
   }, [open])
 
   return (
-    <header className="bg-bg/92 border-line sticky top-0 z-40 border-b backdrop-blur-sm">
+    <header className="site-header bg-bg/92 border-line sticky top-0 z-40 border-b backdrop-blur-sm">
       <nav aria-label="Main" className="shell flex h-16 items-center justify-between gap-4">
         <SectionLink
           section="home"
@@ -56,7 +57,7 @@ export function Navigation() {
               <SectionLink
                 section={link.id}
                 current={active === link.id}
-                className="text-muted hover:text-ink aria-[current]:text-ink aria-[current]:decoration-accent block px-3 py-2 text-[0.9375rem] font-medium decoration-2 underline-offset-8 transition-colors aria-[current]:underline"
+                className="text-muted hover:text-ink aria-[current]:text-ink after:bg-accent relative block px-3 py-2 text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:transition-transform after:duration-300 aria-[current]:after:scale-x-100"
               >
                 {link.label}
               </SectionLink>
@@ -82,6 +83,7 @@ export function Navigation() {
           </button>
         </div>
       </nav>
+      <ScrollProgress />
 
       <div
         id="mobile-menu"
@@ -102,7 +104,7 @@ export function Navigation() {
             </li>
           ))}
           <li className="py-4 sm:hidden">
-            <CvLink className={`${buttonClass('secondary')} w-full`} />
+            <CvLink className={`${buttonClass('secondary')} w-full`} onNavigate={close} />
           </li>
         </ul>
       </div>
