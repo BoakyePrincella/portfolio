@@ -40,7 +40,7 @@ export function Navigation() {
   }, [open])
 
   return (
-    <header className="site-header bg-bg/92 border-line sticky top-0 z-40 border-b backdrop-blur-sm">
+    <header className="site-header border-line sticky top-0 z-40 border-b transition-colors duration-300 bg-bg text-ink">
       <nav aria-label="Main" className="shell flex h-16 items-center justify-between gap-4">
         <SectionLink
           section="home"

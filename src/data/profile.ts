@@ -17,8 +17,3 @@ export const cv = {
   fileName: 'Princella_Boakye_CV.pdf',
   requestHref: `mailto:${profile.email}?subject=${encodeURIComponent('CV request')}`,
 } as const
-
-export const portrait = {
-  available: __HAS_PORTRAIT__,
-  src: '/portrait.jpg',
-} as const
