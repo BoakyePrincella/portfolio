@@ -3,10 +3,10 @@ import type { ReactNode } from 'react'
 type Variant = 'primary' | 'secondary'
 
 const base =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-150 active:translate-y-px'
+  'inline-flex min-h-11 text-[0.9375rem] items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-semibold whitespace-nowrap transition-[background-color,border-color,opacity,transform] duration-150 active:translate-y-px'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent hover:bg-[color-mix(in_oklab,var(--accent)_86%,var(--ink))]',
+  primary: 'bg-button text-white hover:opacity-88',
   secondary:
     'border border-[color-mix(in_oklab,var(--ink)_35%,transparent)] hover:border-ink hover:bg-surface',
 }

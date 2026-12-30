@@ -33,7 +33,7 @@ The site checks for these when it starts or builds. `npm run dev` picks up new f
 | ---- | -------------------------------- | -------------------------------------------------- |
 | CV   | `public/Princella_Boakye_CV.pdf` | Buttons say "Request CV" and open the contact form |
 
-The portrait is `public/portrait-cutout.webp`, a photo with a transparent background.
+The portrait is `public/portrait.jpg`, a square photo shown in a circle.
 
 Leave the CV out to share it on request: the "Request CV" buttons then open the contact form.
 

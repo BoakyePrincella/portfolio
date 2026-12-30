@@ -35,7 +35,7 @@ export interface Project {
 }
 
 const internalNote =
-  'This is an internal company system, so its source code and screens are not public. Visuals here are illustrations.'
+  'This is an internal company system. Only its entry page is shown here. Its source code and the screens behind sign-in are not public.'
 
 export const projects: Project[] = [
   {
@@ -94,7 +94,15 @@ export const projects: Project[] = [
     ],
     visual: 'case-flow',
     links: [],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/projects/reporting-system.webp',
+        alt: 'Welcome page of the AgroCrown Reporting System, with buttons to submit or track a report',
+        caption: 'The welcome page. The QR code is blurred.',
+        width: 1506,
+        height: 640,
+      },
+    ],
     sharingNote: internalNote,
   },
   {
@@ -187,7 +195,15 @@ export const projects: Project[] = [
     stack: ['React', 'Laravel', 'PHP', 'PostgreSQL'],
     visual: 'gate-pass',
     links: [],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/projects/spms.webp',
+        alt: 'Sign-in page of the Security Post Management System',
+        caption: 'The sign-in page used by security personnel.',
+        width: 1300,
+        height: 795,
+      },
+    ],
     sharingNote: internalNote,
   },
   {
@@ -225,7 +241,15 @@ export const projects: Project[] = [
     stack: ['React', 'Laravel', 'PHP', 'PostgreSQL'],
     visual: 'batch-record',
     links: [],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/projects/kija.webp',
+        alt: 'Start page of the Kija Manufacturing System',
+        caption: 'The start page of the Kija Manufacturing System.',
+        width: 1662,
+        height: 707,
+      },
+    ],
     sharingNote: internalNote,
   },
   {

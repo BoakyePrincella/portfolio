@@ -42,12 +42,12 @@ export function Terminal({ fill = false }: { fill?: boolean }) {
   return (
     <div className={fill ? 'flex min-h-0 flex-1 flex-col' : ''}>
       <div
-        className={`rounded-panel overflow-hidden border border-[#2d323c] bg-[#0c0e12] font-mono text-sm text-[#d9dce3] [--accent:#9aa7ff] [--line:#2d323c] [--muted:#9aa1ae] ${fill ? 'flex min-h-0 flex-1 flex-col' : ''}`}
+        className={`rounded-panel overflow-hidden border border-[#38383d] bg-[#111113] font-mono text-sm text-[#dddcdc] [--accent:#ff9dad] [--line:#38383d] [--muted:#a3a2a6] ${fill ? 'flex min-h-0 flex-1 flex-col' : ''}`}
       >
-        <div className="flex items-center gap-4 border-b border-[#2d323c] px-4 py-3">
+        <div className="flex items-center gap-4 border-b border-[#38383d] px-4 py-3">
           <span aria-hidden className="flex gap-2">
             {[0, 1, 2].map((dot) => (
-              <span key={dot} className="size-2.5 rounded-full bg-[#3b414d]" />
+              <span key={dot} className="size-2.5 rounded-full bg-[#47474d]" />
             ))}
           </span>
           <span className="text-muted">princella@portfolio</span>
@@ -62,8 +62,8 @@ export function Terminal({ fill = false }: { fill?: boolean }) {
         >
           {entries.length === 0 ? (
             <p className="text-muted max-w-prose">
-              Nothing here yet. Type <b className="font-semibold text-[#d9dce3]">help</b> to see
-              every command, or start with <b className="font-semibold text-[#d9dce3]">projects</b>.
+              Nothing here yet. Type <b className="font-semibold text-[#dddcdc]">help</b> to see
+              every command, or start with <b className="font-semibold text-[#dddcdc]">projects</b>.
             </p>
           ) : (
             entries.map((entry) => (
@@ -82,14 +82,14 @@ export function Terminal({ fill = false }: { fill?: boolean }) {
             event.preventDefault()
             run(input)
           }}
-          className="has-[input:focus-visible]:border-accent flex items-center gap-2 border-t border-[#2d323c] py-1.5 pr-1.5 pl-4 sm:pl-5"
+          className="has-[input:focus-visible]:border-accent flex items-center gap-2 border-t border-[#38383d] py-1.5 pr-1.5 pl-4 sm:pl-5"
         >
           <Prompt />
           <span className="relative min-w-0 flex-1">
             {completion && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 flex items-center text-base whitespace-pre text-[#6d7482] sm:text-sm"
+                className="pointer-events-none absolute inset-0 flex items-center text-base whitespace-pre text-[#7a797f] sm:text-sm"
               >
                 <span className="invisible">{input}</span>
                 {completion.slice(input.length)}
@@ -106,13 +106,13 @@ export function Terminal({ fill = false }: { fill?: boolean }) {
               autoCorrect="off"
               spellCheck={false}
               enterKeyHint="go"
-              className="relative h-11 w-full bg-transparent text-base outline-none placeholder:text-[#7c8391] sm:text-sm"
+              className="relative h-11 w-full bg-transparent text-base outline-none placeholder:text-[#8b8a90] sm:text-sm"
             />
           </span>
           <button
             type="submit"
             aria-label="Run command"
-            className="grid size-11 shrink-0 place-items-center rounded-md transition-colors hover:bg-[#20242d]"
+            className="grid size-11 shrink-0 place-items-center rounded-md transition-colors hover:bg-[#29292e]"
           >
             <CornerDownLeft size={17} aria-hidden />
           </button>

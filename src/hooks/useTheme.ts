@@ -22,7 +22,7 @@ export function useTheme() {
   useEffect(() => {
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#101216' : '#f4f5f7')
+      ?.setAttribute('content', dark ? '#1f2124' : '#f7f6f3')
   }, [dark])
 
   // Follow the system until the visitor makes a choice.

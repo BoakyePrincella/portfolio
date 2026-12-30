@@ -1,5 +1,6 @@
 import * as m from 'motion/react-m'
 import type { ReactNode } from 'react'
+import { revealMargin } from '../components/Reveal'
 import type { VisualId } from '../data/projects'
 import { BatchRecord } from './BatchRecord'
 import { GatePass } from './GatePass'
@@ -76,7 +77,7 @@ export function ProjectVisual({ id, className = '' }: { id: VisualId; className?
         className="visual-panel rounded-panel flex grow flex-col justify-center p-5 sm:p-10 md:min-h-84"
         initial="hidden"
         whileInView="shown"
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, margin: revealMargin }}
       >
         {content}
       </m.div>

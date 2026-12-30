@@ -4,7 +4,6 @@ import { Link, useParams } from 'react-router'
 import { ExternalLink } from '../components/ExternalLink'
 import { Reveal } from '../components/Reveal'
 import { SectionLink } from '../components/SectionLink'
-import { Stage } from '../components/Stage'
 import { TechStack } from '../components/TechStack'
 import { findProject, projects, type Project } from '../data/projects'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -25,38 +24,36 @@ function CaseStudy({ project }: { project: Project }) {
 
   return (
     <article>
-      <header>
-        <Stage className={hasMedia ? 'pb-40 md:pb-56' : 'pb-16 md:pb-24'}>
-          <div className="shell pt-8 md:pt-12">
-            <SectionLink
-              section="projects"
-              className="text-muted hover:text-ink inline-flex items-center gap-2 py-2 transition-colors"
-            >
-              <ArrowLeft size={17} aria-hidden />
-              All projects
-            </SectionLink>
-            <div className="hero-rise mt-8 grid items-end gap-x-14 gap-y-6 md:mt-14 lg:grid-cols-[1.3fr_1fr]">
-              <h1 className="text-page">{project.name}</h1>
-              <div>
-                <p className="text-lead">{project.summary}</p>
-                {project.links.length > 0 && (
-                  <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                    {project.links.map((link) => (
-                      <ExternalLink key={link.href} href={link.href}>
-                        {link.label}
-                      </ExternalLink>
-                    ))}
-                  </p>
-                )}
-              </div>
+      <header className="pb-10 md:pb-12">
+        <div className="shell pt-8 md:pt-12">
+          <SectionLink
+            section="projects"
+            className="text-muted hover:text-ink inline-flex items-center gap-2 py-2 transition-colors"
+          >
+            <ArrowLeft size={17} aria-hidden />
+            All projects
+          </SectionLink>
+          <div className="fade-in mt-6 grid items-end gap-x-14 gap-y-6 md:mt-8 lg:grid-cols-[1.3fr_1fr]">
+            <h1 className="text-page">{project.name}</h1>
+            <div>
+              <p className="text-lead text-muted">{project.summary}</p>
+              {project.links.length > 0 && (
+                <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                  {project.links.map((link) => (
+                    <ExternalLink key={link.href} href={link.href}>
+                      {link.label}
+                    </ExternalLink>
+                  ))}
+                </p>
+              )}
             </div>
           </div>
-        </Stage>
+        </div>
       </header>
 
       <div className="shell">
         {hasMedia && (
-          <div className="-mt-28 grid gap-10 md:-mt-40">
+          <div className="grid gap-10">
             <ProjectMedia project={project} />
             <MoreMedia project={project} />
           </div>
@@ -93,9 +90,7 @@ function Facts({ project }: { project: Project }) {
       {facts.map((fact) => (
         <div key={fact.term}>
           <dt className="text-muted">{fact.term}</dt>
-          <dd className="mt-0.5 text-lg leading-snug font-semibold [font-stretch:88%]">
-            {fact.detail}
-          </dd>
+          <dd className="mt-0.5 text-lg leading-snug font-semibold">{fact.detail}</dd>
         </div>
       ))}
       {project.stack.length > 0 && (
@@ -112,12 +107,12 @@ function Facts({ project }: { project: Project }) {
 
 function Story({ project }: { project: Project }) {
   return (
-    <div className="mt-20 grid gap-20 pb-24 md:mt-28 md:gap-28 md:pb-36">
+    <div className="mt-14 grid gap-12 pb-20 md:mt-18 md:gap-16 md:pb-24">
       <Block title="The problem">
-        <p className="text-2xl leading-snug md:text-[1.75rem]">{project.problem}</p>
+        <p className="text-lead">{project.problem}</p>
       </Block>
       <Block title="What I did">
-        <p className="mb-7 text-lg">{project.role}</p>
+        <p className="mb-6">{project.role}</p>
         <LineList items={project.contributions} />
       </Block>
       <Block title="Important features">
@@ -126,27 +121,26 @@ function Story({ project }: { project: Project }) {
       <Block title="Engineering notes">
         <div className="grid gap-9">
           {project.considerations.map((item) => (
-            <Reveal key={item.title} className="border-accent border-l-2 pl-6">
-              <h3 className="text-2xl leading-tight">{item.title}</h3>
-              <p className="text-muted mt-2 text-lg">{item.body}</p>
+            <Reveal key={item.title} className="border-line border-t pt-5">
+              <h3 className="text-lg leading-tight">{item.title}</h3>
+              <p className="text-muted mt-1.5">{item.body}</p>
             </Reveal>
           ))}
         </div>
       </Block>
       {project.sharingNote && (
         <Block title="Source and screens">
-          <p className="text-muted text-lg">{project.sharingNote}</p>
+          <p className="text-muted">{project.sharingNote}</p>
         </Block>
       )}
     </div>
   )
 }
 
-/** The heading stays in view on wide screens while its content scrolls past. */
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="grid gap-x-14 gap-y-5 md:grid-cols-[1fr_2.1fr]">
-      <h2 className="text-heading self-start md:sticky md:top-24">{title}</h2>
+      <h2 className="text-heading self-start">{title}</h2>
       <Reveal>{children}</Reveal>
     </section>
   )
@@ -170,16 +164,14 @@ function NextProject({ project }: { project: Project }) {
       <Link
         to={`/projects/${project.slug}`}
         viewTransition
-        className="shell group flex items-end justify-between gap-8 py-16 md:py-24"
+        className="shell group flex items-end justify-between gap-8 py-12 md:py-16"
       >
         <span>
-          <span className="text-muted text-lg">Next project</span>
-          <span className="text-title mt-2 block font-semibold tracking-tight [font-stretch:84%]">
-            {project.name}
-          </span>
+          <span className="text-muted">Next project</span>
+          <span className="text-title mt-2 block font-semibold tracking-tight">{project.name}</span>
         </span>
         <ArrowRight
-          size={48}
+          size={32}
           aria-hidden
           className="text-accent mb-1 shrink-0 transition-transform duration-300 group-hover:translate-x-3"
         />

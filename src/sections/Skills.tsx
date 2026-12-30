@@ -5,19 +5,20 @@ import { skillTiers, type SkillTier } from '../data/skills'
 
 /** Tiers step down in weight, so the layout itself separates experience from learning. */
 const tierStyle: Record<SkillTier['id'], { groups: string; skills: string }> = {
-  practical: { groups: 'md:grid-cols-3', skills: 'text-xl font-semibold [font-stretch:88%]' },
-  working: { groups: '', skills: 'text-lg font-medium' },
+  practical: { groups: 'md:grid-cols-3', skills: 'font-semibold' },
+  working: { groups: '', skills: 'font-medium' },
   developing: { groups: '', skills: 'text-muted' },
 }
 
 export function Skills() {
   return (
     <Section
+      className="bg-surface"
       id="skills"
       title="Skills"
       intro="Grouped by how I have used them, because working with a tool on a real system is different from studying it."
     >
-      <div className="grid gap-14">
+      <div className="grid gap-9">
         {skillTiers.map((tier) => (
           <Tier key={tier.id} tier={tier} />
         ))}

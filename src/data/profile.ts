@@ -3,6 +3,8 @@ export const profile = {
   title: 'Software Engineer',
   focus: ['Backend development', 'Full-stack engineering', 'Cloud\u00a0&\u00a0DevOps'],
   location: 'Ghana',
+  tagline:
+    'Software Engineer in Ghana. I work on backend systems and full-stack business applications, and I’m growing in cloud and DevOps.',
   intro:
     'I build practical, reliable software systems. Most of my work is on the backend and across the full stack: APIs, database-driven applications and production systems. I’m also growing my skills in cloud infrastructure and DevOps.',
   email: 'princellaboakye2003@gmail.com',

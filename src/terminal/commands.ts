@@ -1,4 +1,4 @@
-import { degree, development } from '../data/education'
+import { development, schools } from '../data/education'
 import { experience } from '../data/experience'
 import { cv, profile } from '../data/profile'
 import { projects, type Project } from '../data/projects'
@@ -151,11 +151,13 @@ export const commands: Record<string, Command> = {
     }),
   },
   education: {
-    description: 'Degree and professional development',
+    description: 'Schools and professional development',
     run: () => ({
       blocks: [
-        heading(degree.award),
-        text(`${degree.school}. ${degree.result}, CWA ${degree.cwa}. ${degree.date}.`),
+        ...schools.flatMap((school): Block[] => [
+          heading(school.award),
+          text([school.name, school.result, school.period].filter(Boolean).join('. ')),
+        ]),
         heading('Professional development'),
         {
           kind: 'rows',

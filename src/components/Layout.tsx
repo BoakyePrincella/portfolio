@@ -12,7 +12,7 @@ export function Layout() {
       <MotionConfig reducedMotion="user">
         <a
           href="#main"
-          className="bg-accent text-on-accent fixed top-3 left-3 z-50 -translate-y-20 rounded px-4 py-2 font-medium focus:translate-y-0"
+          className="bg-button text-white fixed top-3 left-3 z-50 -translate-y-20 rounded px-4 py-2 font-medium focus:translate-y-0"
         >
           Skip to content
         </a>

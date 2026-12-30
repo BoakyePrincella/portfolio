@@ -1,6 +1,8 @@
 export interface Role {
   title: string
   organization: string
+  /** Path to a logo in public/logos. */
+  logo: string
   period: string
   current?: boolean
   summary?: string
@@ -14,6 +16,7 @@ export const experience: Role[] = [
   {
     title: 'Software Engineer',
     organization: 'AgroCrown West Africa Company Ltd.',
+    logo: '/logos/agrocrown.webp',
     period: 'October 2026 – Present',
     current: true,
     summary: 'A new appointment after completing my National Service.',
@@ -28,6 +31,7 @@ export const experience: Role[] = [
   {
     title: 'Software Developer, National Service',
     organization: 'AgroCrown Ltd.',
+    logo: '/logos/agrocrown.webp',
     period: 'December 2025 – August 2026',
     points: [
       'Developed the Security Post Management System, now used by security personnel.',
@@ -47,6 +51,7 @@ export const experience: Role[] = [
   {
     title: 'IT & Software Intern',
     organization: 'Electricity Company of Ghana (ECG)',
+    logo: '/logos/ecg.webp',
     period: 'October – November 2023',
     points: [
       'Provided technical support and hardware troubleshooting for staff.',

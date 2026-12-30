@@ -1,6 +1,5 @@
-import * as m from 'motion/react-m'
 import type { ReactNode } from 'react'
-import { easeOut, Reveal } from './Reveal'
+import { Reveal } from './Reveal'
 
 interface Props {
   id: string
@@ -17,23 +16,18 @@ export function Section({ id, title, intro, className = '', children }: Props) {
       id={id}
       tabIndex={-1}
       aria-labelledby={`${id}-title`}
-      className={`py-24 md:py-36 ${className}`}
+      className={`py-14 md:py-20 ${className}`}
     >
       <div className="shell">
-        <div className="mb-14 grid items-end gap-x-14 gap-y-5 md:mb-20 lg:grid-cols-[1.4fr_1fr]">
-          <m.h2
-            id={`${id}-title`}
-            className="text-title"
-            initial={{ clipPath: 'inset(-10% 0% 100% 0%)', y: 40 }}
-            whileInView={{ clipPath: 'inset(-10% 0% -20% 0%)', y: 0 }}
-            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-            transition={{ duration: 0.9, ease: easeOut }}
-          >
-            {title}
-          </m.h2>
+        <div className="mb-8 max-w-2xl md:mb-10">
+          <Reveal>
+            <h2 id={`${id}-title`} className="text-title">
+              {title}
+            </h2>
+          </Reveal>
           {intro && (
-            <Reveal delay={0.12}>
-              <p className="text-muted text-lead max-w-xl">{intro}</p>
+            <Reveal>
+              <p className="text-muted text-lead mt-2">{intro}</p>
             </Reveal>
           )}
         </div>

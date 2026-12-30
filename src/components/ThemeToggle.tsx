@@ -9,7 +9,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className="hover:bg-wash grid size-11 place-items-center rounded-md transition-colors"
+      className="hover:bg-chip grid size-11 place-items-center rounded-md transition-colors"
     >
       <Icon size={18} aria-hidden />
     </button>

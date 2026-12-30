@@ -2,23 +2,15 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { profile } from '../data/profile'
+import { sections } from '../data/sections'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { buttonClass } from './Button'
 import { CvLink } from './CvLink'
-import { ScrollProgress } from './ScrollProgress'
 import { SectionLink } from './SectionLink'
 import { ThemeToggle } from './ThemeToggle'
 
-const links = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'about', label: 'About' },
-  { id: 'terminal', label: 'Terminal' },
-  { id: 'contact', label: 'Contact' },
-] as const
-
-const sectionIds = ['home', ...links.map((link) => link.id)]
+const mainLinks = sections.filter((section) => section.main)
+const sectionIds = ['home', ...sections.map((section) => section.id)]
 
 export function Navigation() {
   const { pathname } = useLocation()
@@ -46,13 +38,13 @@ export function Navigation() {
           section="home"
           onNavigate={close}
           current={active === 'home'}
-          className="py-2 text-lg font-semibold tracking-tight [font-stretch:86%]"
+          className="py-2 text-lg font-semibold tracking-tight"
         >
           {profile.name}
         </SectionLink>
 
         <ul className="ml-auto hidden items-center lg:flex">
-          {links.map((link) => (
+          {mainLinks.map((link) => (
             <li key={link.id}>
               <SectionLink
                 section={link.id}
@@ -68,7 +60,9 @@ export function Navigation() {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <div className="ml-2 hidden sm:block">
-            <CvLink className={buttonClass('secondary')} />
+            <SectionLink section="contact" onNavigate={close} className={buttonClass('primary')}>
+              Contact
+            </SectionLink>
           </div>
           <button
             ref={menuButton}
@@ -77,13 +71,12 @@ export function Navigation() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="hover:bg-wash -mr-2 grid size-11 place-items-center rounded-md lg:hidden"
+            className="hover:bg-chip -mr-2 grid size-11 place-items-center rounded-md lg:hidden"
           >
             {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </button>
         </div>
       </nav>
-      <ScrollProgress />
 
       <div
         id="mobile-menu"
@@ -91,7 +84,7 @@ export function Navigation() {
         className="border-line bg-bg absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y lg:hidden"
       >
         <ul className="shell divide-line divide-y py-2">
-          {links.map((link) => (
+          {sections.map((link) => (
             <li key={link.id}>
               <SectionLink
                 section={link.id}

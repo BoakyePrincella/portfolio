@@ -18,7 +18,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed'
 const empty: ContactMessage = { name: '', email: '', topic: 'role', message: '' }
 
 const fieldClass =
-  'bg-bg text-ink border-[color-mix(in_oklab,var(--ink)_50%,transparent)] hover:border-ink mt-1.5 block w-full rounded-md border px-3.5 py-2.5 text-base transition-colors'
+  'bg-surface text-ink border-[color-mix(in_oklab,var(--ink)_50%,transparent)] hover:border-ink mt-1.5 block w-full rounded-md border px-3.5 py-2.5 text-base transition-colors'
 
 export function ContactForm() {
   const [values, setValues] = useState(empty)
@@ -63,7 +63,10 @@ export function ContactForm() {
   if (status === 'sent') return <Sent onReset={() => setStatus('idle')} />
 
   return (
-    <form onSubmit={submit} className="form-panel rounded-panel grid gap-5 p-6 sm:p-8">
+    <form
+      onSubmit={submit}
+      className="bg-surface border-line border rounded-panel grid gap-5 p-6 sm:p-8"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name">
           <input
@@ -167,7 +170,7 @@ function Sent({ onReset }: { onReset: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus({ preventScroll: true }), [])
   return (
-    <div className="form-panel rounded-panel p-6 sm:p-8">
+    <div className="bg-surface border-line border rounded-panel p-6 sm:p-8">
       <CircleCheck size={36} aria-hidden className="text-accent" />
       <h3 ref={heading} tabIndex={-1} className="text-heading mt-4">
         Message sent

@@ -16,14 +16,13 @@ export function Contact() {
       id="contact"
       title="Let’s talk about what you’re building"
       intro="I’m glad to hear about software engineering, backend, full-stack and junior cloud or DevOps roles, and about freelance projects."
-      className="accent-section"
     >
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <Reveal>
           <p className="text-muted mb-2">Prefer email?</p>
           <a
             href={`mailto:${profile.email}`}
-            className="link text-[clamp(1.125rem,0.55rem+2.6vw,2.25rem)] leading-tight font-semibold break-words [font-stretch:80%]"
+            className="link text-[clamp(1.0625rem,0.8rem+1.1vw,1.5rem)] leading-tight font-semibold break-words"
           >
             {profile.email}
           </a>

@@ -1,103 +1,92 @@
-import { useReducedMotion, useScroll, useTransform } from 'motion/react'
-import * as m from 'motion/react-m'
-import { useRef } from 'react'
+import { Mail } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { siGithub } from 'simple-icons'
 import { buttonClass } from '../components/Button'
 import { CvLink } from '../components/CvLink'
-import { ExternalLink } from '../components/ExternalLink'
 import { SectionLink } from '../components/SectionLink'
-import { Stage } from '../components/Stage'
-import { highlights } from '../data/highlights'
+import { TechStack } from '../components/TechStack'
 import { profile } from '../data/profile'
+
+const mainStack = [
+  'Laravel',
+  'PHP',
+  'React',
+  'TypeScript',
+  'PostgreSQL',
+  'MySQL',
+  'Python',
+  'Docker',
+  'Git',
+]
+
+const linkedinPath =
+  'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z'
 
 export function Hero() {
   return (
-    <section id="home" tabIndex={-1} aria-label="Introduction" className="scroll-mt-16">
-      <Stage className="overflow-hidden">
-        <div className="shell grid gap-x-10 md:min-h-[min(46rem,calc(100svh-10.5rem))] md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="self-center pt-12 pb-10 md:py-14">
-            <h1 className="text-display hero-name">
-              {profile.name.split(' ').map((word) => (
-                <span
-                  key={word}
-                  className="block overflow-hidden pb-[0.14em] not-last:-mb-[0.14em]"
-                >
-                  <span className="block">{word} </span>
-                </span>
-              ))}
-            </h1>
-            <div className="hero-rise">
-              <p className="mt-4 text-2xl font-semibold [font-stretch:86%]">
-                {profile.title}, {profile.location}
-              </p>
-              <p className="text-muted mt-1 text-lg [font-stretch:85%]">
-                {profile.focus.join(' | ')}
-              </p>
-              <p className="text-lead mt-6 max-w-[34rem]">{profile.intro}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <SectionLink section="projects" className={buttonClass('primary')}>
-                  View projects
-                </SectionLink>
-                <CvLink className={buttonClass('secondary')} />
-              </div>
-              <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-                <SectionLink section="contact" className="link">
-                  Let’s connect
-                </SectionLink>
-                <ExternalLink href={profile.github}>GitHub</ExternalLink>
-                <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
-              </p>
-            </div>
+    <section id="home" tabIndex={-1} aria-label="Introduction" className="fade-in">
+      <div className="shell flex flex-col-reverse gap-x-12 gap-y-8 pt-12 pb-14 md:flex-row md:items-center md:justify-between md:pt-20 md:pb-16">
+        <div className="max-w-[40rem]">
+          <h1 className="text-display">
+            Hi, I’m <span className="text-accent">{profile.name}</span>.
+            <br />I build reliable software.
+          </h1>
+          <p className="text-muted text-lead mt-5 max-w-[34rem]">{profile.tagline}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <SectionLink section="projects" className={buttonClass('primary')}>
+              View projects
+            </SectionLink>
+            <CvLink className={buttonClass('secondary')} />
           </div>
-          <Portrait />
+          <ul className="mt-7 flex gap-3">
+            <IconLink href={profile.github} label="GitHub">
+              <BrandIcon path={siGithub.path} />
+            </IconLink>
+            <IconLink href={profile.linkedin} label="LinkedIn">
+              <BrandIcon path={linkedinPath} />
+            </IconLink>
+            <IconLink href={`mailto:${profile.email}`} label="Email">
+              <Mail size={19} aria-hidden />
+            </IconLink>
+          </ul>
         </div>
-      </Stage>
-      <Highlights />
+        <img
+          src="/portrait.jpg"
+          alt={`Portrait of ${profile.name}`}
+          width={640}
+          height={640}
+          fetchPriority="high"
+          className="size-36 shrink-0 rounded-full object-cover sm:size-44 md:size-64 lg:size-72"
+        />
+      </div>
+      <div className="shell pb-4">
+        <h2 className="mb-4 text-lg font-semibold">Tech stack</h2>
+        <TechStack names={mainStack} chips />
+      </div>
     </section>
   )
 }
 
-/** A cut-out figure standing in front of a panel, drifting apart slightly as the page scrolls. */
-function Portrait() {
-  const stage = useRef<HTMLDivElement>(null)
-  const calm = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: stage, offset: ['start start', 'end start'] })
-  const panelY = useTransform(scrollYProgress, [0, 1], ['0%', '-14%'])
-
+function IconLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+  const external = href.startsWith('http')
   return (
-    <div
-      ref={stage}
-      className="relative mx-auto h-[26rem] w-full max-w-sm sm:h-[30rem] md:h-auto md:max-w-none"
-    >
-      <m.div
-        aria-hidden
-        className="absolute inset-x-[4%] top-[16%] -bottom-[14%] md:inset-x-0"
-        style={{ y: calm ? 0 : panelY }}
+    <li>
+      <a
+        href={href}
+        aria-label={external ? `${label} (opens in a new tab)` : label}
+        {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+        className="border-line bg-surface hover:border-ink grid size-11 place-items-center rounded-full border transition-colors"
       >
-        <div className="hero-panel size-full rounded-t-lg" />
-      </m.div>
-      <img
-        src="/portrait-cutout.webp"
-        alt={`Portrait of ${profile.name}`}
-        width={741}
-        height={1317}
-        fetchPriority="high"
-        className="hero-figure absolute bottom-0 left-1/2 h-auto max-h-[98%] w-auto max-w-none -translate-x-1/2 md:max-h-[95%] md:max-w-[104%]"
-      />
-    </div>
+        {children}
+      </a>
+    </li>
   )
 }
 
-function Highlights() {
+function BrandIcon({ path }: { path: string }) {
   return (
-    <div className="border-line bg-surface border-b">
-      <ul className="shell hero-facts grid gap-x-10 gap-y-6 py-7 sm:grid-cols-2 lg:grid-cols-4">
-        {highlights.map((item) => (
-          <li key={item.title} className="leading-snug">
-            <p className="text-lg font-semibold [font-stretch:86%]">{item.title}</p>
-            <p className="text-muted mt-1 text-[0.9375rem]">{item.detail}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden className="size-[1.15rem]" fill="currentColor">
+      <path d={path} />
+    </svg>
   )
 }

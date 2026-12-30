@@ -1,55 +1,53 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 import type { Project } from '../data/projects'
-import { ProjectMedia } from '../visuals/ProjectMedia'
-import { ExternalLink } from './ExternalLink'
-import { Reveal } from './Reveal'
+import { ProjectCover } from '../visuals/ProjectCover'
 import { TechStack } from './TechStack'
-
-export const projectAnchor = (slug: string) => `project-${slug}`
 
 /** Cards name the product once. The case study lists each Supabase service. */
 const mainStack = (stack: string[]) =>
-  stack.filter((name) => !name.startsWith('Supabase ')).slice(0, 7)
+  stack.filter((name) => !name.startsWith('Supabase ')).slice(0, 5)
 
+/** The whole card opens the case study. Links to live sites sit above that area. */
 export function ProjectCard({ project }: { project: Project }) {
+  const [cover] = project.screenshots
   return (
-    <article id={projectAnchor(project.slug)} tabIndex={-1} className="scroll-mt-24">
-      <Reveal>
-        <ProjectMedia project={project} />
-      </Reveal>
-      <Reveal className="mt-8 grid gap-x-12 gap-y-5 xl:grid-cols-[1fr_1.2fr]">
-        <div>
-          <h3 className="text-heading">{project.name}</h3>
-          <p className="text-muted mt-2">
-            {project.context}. {project.ownership}.
-          </p>
-          {project.status && <p className="mt-1 font-medium">{project.status}</p>}
-        </div>
-        <div>
-          <p className="text-lg">{project.summary}</p>
-          <TechStack names={mainStack(project.stack)} className="mt-5" />
-          <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
-            <Link
-              to={`/projects/${project.slug}`}
-              viewTransition
-              className="link group inline-flex items-center gap-2 py-1 font-semibold"
-            >
-              Read the {project.name} case study
-              <ArrowRight
-                size={17}
-                aria-hidden
-                className="shrink-0 transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-            {project.links.map((link) => (
-              <ExternalLink key={link.href} href={link.href}>
+    <article className="border-line bg-surface hover:border-muted group relative flex h-full flex-col overflow-hidden rounded-xl border transition-[border-color,box-shadow] duration-200 hover:shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)]">
+      {cover && <ProjectCover shot={cover} />}
+      <div className="flex grow flex-col p-5 sm:p-6">
+        <h3 className="text-xl leading-tight">
+          <Link
+            to={`/projects/${project.slug}`}
+            viewTransition
+            className="after:absolute after:inset-0 after:rounded-xl"
+          >
+            {project.name}
+          </Link>
+        </h3>
+        <p className="text-muted mt-1 text-sm">{project.context}</p>
+        <p className="mt-3">{project.summary}</p>
+        {project.status && <p className="mt-2 text-sm font-medium">{project.status}</p>}
+        <TechStack names={mainStack(project.stack)} chips small className="mt-4 mb-5" />
+        <p className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold">
+          <span aria-hidden className="group-hover:text-accent inline-flex items-center gap-1">
+            View project
+            <ArrowUpRight size={17} />
+          </span>
+          {project.featured &&
+            project.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="link relative z-1"
+              >
                 {link.label}
-              </ExternalLink>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             ))}
-          </p>
-        </div>
-      </Reveal>
+        </p>
+      </div>
     </article>
   )
 }

@@ -57,7 +57,8 @@ const icons: Record<string, SimpleIcon> = {
 const useTextColour = new Set(['GitHub', 'Linux', 'TanStack'])
 
 /** Services such as "Supabase Storage" share the logo of the product they belong to. */
-const findIcon = (name: string) => icons[name] ?? icons[name.split(' ')[0] ?? '']
+const findIcon = (name: string) =>
+  icons[name] ?? (name.startsWith('Supabase ') ? siSupabase : undefined)
 
 /** Renders nothing for skills that have no logo, such as "REST API development". */
 export function TechIcon({ name }: { name: string }) {
@@ -75,13 +76,27 @@ export function TechIcon({ name }: { name: string }) {
   )
 }
 
-export function TechStack({ names, className = '' }: { names: string[]; className?: string }) {
+interface Props {
+  names: string[]
+  /** Draws each name in a small rounded box. */
+  chips?: boolean
+  small?: boolean
+  className?: string
+}
+
+export function TechStack({ names, chips = false, small = false, className = '' }: Props) {
   if (names.length === 0) return null
   return (
-    <ul aria-label="Built with" className={`flex flex-wrap gap-x-5 gap-y-2.5 ${className}`}>
+    <ul
+      aria-label="Built with"
+      className={`flex flex-wrap ${chips ? 'gap-2' : 'gap-x-5 gap-y-2.5'} ${className}`}
+    >
       {names.map((name) => {
         return (
-          <li key={name} className="inline-flex items-center gap-2 font-medium">
+          <li
+            key={name}
+            className={`inline-flex items-center font-medium ${chips ? 'bg-chip rounded-lg' : ''} ${small ? 'gap-1.5 px-2.5 py-1 text-[0.8125rem] [&_svg]:size-4' : chips ? 'gap-2 px-3 py-2 text-[0.9375rem]' : 'gap-2'}`}
+          >
             <TechIcon name={name} />
             {name}
           </li>

@@ -2,6 +2,7 @@ import { profile } from '../data/profile'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { About } from '../sections/About'
 import { Contact } from '../sections/Contact'
+import { Education } from '../sections/Education'
 import { Experience } from '../sections/Experience'
 import { Hero } from '../sections/Hero'
 import { Projects } from '../sections/Projects'
@@ -18,6 +19,7 @@ export function HomePage() {
       <Hero />
       <Projects />
       <Experience />
+      <Education />
       <Skills />
       <About />
       <TerminalSection />
